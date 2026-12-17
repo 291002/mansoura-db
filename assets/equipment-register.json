@@ -1,0 +1,325 @@
+{
+  "model": "Mansoura cooling plant concept",
+  "units": "m",
+  "geometry": "Approximate; not reconstructed from DWG",
+  "telemetry": "Not connected",
+  "totalCoolingCapacityTR": 9000,
+  "assets": [
+    {
+      "id": "CH-1",
+      "type": "chiller",
+      "description": "Water-cooled centrifugal chiller",
+      "capacityTR": 2250,
+      "supplyKV": 6.6,
+      "frequencyHz": 50,
+      "refrigerant": "R134a",
+      "geometry": "Approximate concept",
+      "telemetry": "Not connected",
+      "labelPosition": [
+        0,
+        5.4,
+        0
+      ],
+      "position": [
+        -21,
+        0,
+        8
+      ]
+    },
+    {
+      "id": "CT-1",
+      "type": "tower",
+      "description": "Induced-draft axial-fan cooling tower",
+      "flowGPM": 6750,
+      "wetBulbC": 26.5,
+      "referenceFootprintM": "7.43 × 11.03 (filename reference only)",
+      "geometry": "Approximate concept",
+      "telemetry": "Not connected",
+      "labelPosition": [
+        0,
+        8.1,
+        0
+      ],
+      "position": [
+        -21,
+        0,
+        -12
+      ]
+    },
+    {
+      "id": "CH-2",
+      "type": "chiller",
+      "description": "Water-cooled centrifugal chiller",
+      "capacityTR": 2250,
+      "supplyKV": 6.6,
+      "frequencyHz": 50,
+      "refrigerant": "R134a",
+      "geometry": "Approximate concept",
+      "telemetry": "Not connected",
+      "labelPosition": [
+        0,
+        5.4,
+        0
+      ],
+      "position": [
+        -7,
+        0,
+        8
+      ]
+    },
+    {
+      "id": "CT-2",
+      "type": "tower",
+      "description": "Induced-draft axial-fan cooling tower",
+      "flowGPM": 6750,
+      "wetBulbC": 26.5,
+      "referenceFootprintM": "7.43 × 11.03 (filename reference only)",
+      "geometry": "Approximate concept",
+      "telemetry": "Not connected",
+      "labelPosition": [
+        0,
+        8.1,
+        0
+      ],
+      "position": [
+        -7,
+        0,
+        -12
+      ]
+    },
+    {
+      "id": "CH-3",
+      "type": "chiller",
+      "description": "Water-cooled centrifugal chiller",
+      "capacityTR": 2250,
+      "supplyKV": 6.6,
+      "frequencyHz": 50,
+      "refrigerant": "R134a",
+      "geometry": "Approximate concept",
+      "telemetry": "Not connected",
+      "labelPosition": [
+        0,
+        5.4,
+        0
+      ],
+      "position": [
+        7,
+        0,
+        8
+      ]
+    },
+    {
+      "id": "CT-3",
+      "type": "tower",
+      "description": "Induced-draft axial-fan cooling tower",
+      "flowGPM": 6750,
+      "wetBulbC": 26.5,
+      "referenceFootprintM": "7.43 × 11.03 (filename reference only)",
+      "geometry": "Approximate concept",
+      "telemetry": "Not connected",
+      "labelPosition": [
+        0,
+        8.1,
+        0
+      ],
+      "position": [
+        7,
+        0,
+        -12
+      ]
+    },
+    {
+      "id": "CH-4",
+      "type": "chiller",
+      "description": "Water-cooled centrifugal chiller",
+      "capacityTR": 2250,
+      "supplyKV": 6.6,
+      "frequencyHz": 50,
+      "refrigerant": "R134a",
+      "geometry": "Approximate concept",
+      "telemetry": "Not connected",
+      "labelPosition": [
+        0,
+        5.4,
+        0
+      ],
+      "position": [
+        21,
+        0,
+        8
+      ]
+    },
+    {
+      "id": "CT-4",
+      "type": "tower",
+      "description": "Induced-draft axial-fan cooling tower",
+      "flowGPM": 6750,
+      "wetBulbC": 26.5,
+      "referenceFootprintM": "7.43 × 11.03 (filename reference only)",
+      "geometry": "Approximate concept",
+      "telemetry": "Not connected",
+      "labelPosition": [
+        0,
+        8.1,
+        0
+      ],
+      "position": [
+        21,
+        0,
+        -12
+      ]
+    },
+    {
+      "id": "CHWP-01",
+      "type": "pump",
+      "description": "Primary chilled-water pump",
+      "flowGPM": 3800,
+      "headFt": 90,
+      "geometry": "Approximate concept",
+      "telemetry": "Not connected",
+      "labelPosition": [
+        0,
+        3.5,
+        0
+      ],
+      "position": [
+        -22,
+        0,
+        17
+      ]
+    },
+    {
+      "id": "CWP-01",
+      "type": "pump",
+      "description": "Condenser-water pump",
+      "flowGPM": 6750,
+      "headFt": 110,
+      "geometry": "Approximate concept",
+      "telemetry": "Not connected",
+      "labelPosition": [
+        0,
+        3.5,
+        0
+      ],
+      "position": [
+        -22,
+        0,
+        21
+      ]
+    },
+    {
+      "id": "CHWP-02",
+      "type": "pump",
+      "description": "Primary chilled-water pump",
+      "flowGPM": 3800,
+      "headFt": 90,
+      "geometry": "Approximate concept",
+      "telemetry": "Not connected",
+      "labelPosition": [
+        0,
+        3.5,
+        0
+      ],
+      "position": [
+        -16.7,
+        0,
+        17
+      ]
+    },
+    {
+      "id": "CWP-02",
+      "type": "pump",
+      "description": "Condenser-water pump",
+      "flowGPM": 6750,
+      "headFt": 110,
+      "geometry": "Approximate concept",
+      "telemetry": "Not connected",
+      "labelPosition": [
+        0,
+        3.5,
+        0
+      ],
+      "position": [
+        -16.7,
+        0,
+        21
+      ]
+    },
+    {
+      "id": "CHWP-03",
+      "type": "pump",
+      "description": "Primary chilled-water pump",
+      "flowGPM": 3800,
+      "headFt": 90,
+      "geometry": "Approximate concept",
+      "telemetry": "Not connected",
+      "labelPosition": [
+        0,
+        3.5,
+        0
+      ],
+      "position": [
+        -11.4,
+        0,
+        17
+      ]
+    },
+    {
+      "id": "CWP-03",
+      "type": "pump",
+      "description": "Condenser-water pump",
+      "flowGPM": 6750,
+      "headFt": 110,
+      "geometry": "Approximate concept",
+      "telemetry": "Not connected",
+      "labelPosition": [
+        0,
+        3.5,
+        0
+      ],
+      "position": [
+        -11.4,
+        0,
+        21
+      ]
+    },
+    {
+      "id": "CHWP-04",
+      "type": "pump",
+      "description": "Primary chilled-water pump",
+      "flowGPM": 3800,
+      "headFt": 90,
+      "geometry": "Approximate concept",
+      "telemetry": "Not connected",
+      "labelPosition": [
+        0,
+        3.5,
+        0
+      ],
+      "position": [
+        -6.100000000000001,
+        0,
+        17
+      ]
+    },
+    {
+      "id": "CWP-04",
+      "type": "pump",
+      "description": "Condenser-water pump",
+      "flowGPM": 6750,
+      "headFt": 110,
+      "geometry": "Approximate concept",
+      "telemetry": "Not connected",
+      "labelPosition": [
+        0,
+        3.5,
+        0
+      ],
+      "position": [
+        -6.100000000000001,
+        0,
+        21
+      ]
+    }
+  ]
+}
