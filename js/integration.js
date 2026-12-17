@@ -12,7 +12,7 @@ function add(equip, idx, coll, key, point, desc, unit, proto, system) {
   points.push({ tag: P + tagId(equip) + '.' + point, equip, path: [coll, idx, key], desc, unit, proto, system, address: 'TBD' });
 }
 DESIGN.chiller.tags.forEach((id, i) => {
-  const b = ['BACnet/IP', 'Chiller controller (BACnet interface, BOQ Item 1) via LCP-01'];
+  const b = ['BACnet/IP', 'Chiller controller (BACnet interface) via LCP-01'];
   add(id, i, 'chillers', 'run', 'RUN', 'Run status', 'bool', ...b);
   add(id, i, 'chillers', 'TR', 'CAP_TR', 'Cooling output', 'TR', ...b);
   add(id, i, 'chillers', 'chwEWT', 'CHW_EWT', 'Evaporator entering water temperature', '°C', ...b);
@@ -21,11 +21,11 @@ DESIGN.chiller.tags.forEach((id, i) => {
   add(id, i, 'chillers', 'cwLWT', 'CW_LWT', 'Condenser leaving water temperature', '°C', ...b);
   add(id, i, 'chillers', 'evapP', 'EVAP_P', 'Evaporator refrigerant pressure', 'kPa', ...b);
   add(id, i, 'chillers', 'condP', 'COND_P', 'Condenser refrigerant pressure', 'kPa', ...b);
-  add(id, i, 'chillers', 'kW', 'KW', 'Input power (6.6 kV soft starter)', 'kW', 'Modbus TCP', '6.6 kV soft starter SS-0' + (i + 1) + ' (Modbus interface, BOQ Item 1) via LCP-05');
+  add(id, i, 'chillers', 'kW', 'KW', 'Input power (6.6 kV soft starter)', 'kW', 'Modbus TCP', '6.6 kV soft starter SS-0' + (i + 1) + ' (Modbus interface) via LCP-05');
   add(id, i, 'chillers', 'amps', 'AMPS', 'Motor current', 'A', 'Modbus TCP', '6.6 kV soft starter SS-0' + (i + 1) + ' via LCP-05');
 });
 DESIGN.tower.tags.forEach((id, i) => {
-  const b = ['BACnet/IP', 'Tower fan VFDs (BACnet, BOQ Item 148) via LCP-0' + (i < 2 ? 6 : 7)];
+  const b = ['BACnet/IP', 'Tower fan VFDs (BACnet) via LCP-0' + (i < 2 ? 6 : 7)];
   add(id, i, 'towers', 'run', 'RUN', 'Run status', 'bool', ...b);
   add(id, i, 'towers', 'fan.0', 'FAN1_SPD', 'Fan 1 speed', '%', ...b);
   add(id, i, 'towers', 'fan.1', 'FAN2_SPD', 'Fan 2 speed', '%', ...b);
@@ -34,7 +34,7 @@ DESIGN.tower.tags.forEach((id, i) => {
   add(id, i, 'towers', 'cwOut', 'CW_OUT_T', 'Condenser water outlet temperature', '°C', 'BACnet/IP', 'DDC LCP-0' + (i < 2 ? 6 : 7));
   add(id, i, 'towers', 'basin', 'BASIN_LVL', 'Basin level', '%', 'BACnet/IP', 'DDC LCP-0' + (i < 2 ? 6 : 7));
 });
-for (const [coll, d, sys] of [['chwp', DESIGN.chwp, 'MCC-01/02 via LCP-01'], ['schwp', DESIGN.schwp, 'VFD (BACnet, BOQ Item 146) via LCP-01'], ['cwp', DESIGN.cwp, 'Soft starter (BOQ Item 147) / MCC-01/02 via LCP-01'], ['mkwp', DESIGN.mkwp, 'VFD (BACnet, BOQ Item 149) / MCC-07 via LCP-01']])
+for (const [coll, d, sys] of [['chwp', DESIGN.chwp, 'MCC-01/02 via LCP-01'], ['schwp', DESIGN.schwp, 'VFD (BACnet) via LCP-01'], ['cwp', DESIGN.cwp, 'Soft starter / MCC-01/02 via LCP-01'], ['mkwp', DESIGN.mkwp, 'VFD (BACnet) / MCC-07 via LCP-01']])
   d.tags.forEach((id, i) => {
     add(id, i, coll, 'run', 'RUN', 'Run status', 'bool', 'BACnet/IP', sys);
     add(id, i, coll, 'flowGPM', 'FLOW', 'Flow', 'GPM', 'BACnet/IP', sys);

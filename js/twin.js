@@ -9,7 +9,7 @@ const STATUS_HEX = { run: 0x0aac23, standby: 0x6f8797, avail: 0x6f8797, warn: 0x
 export const FLOW_COLORS = { chws: '#338ced', chwr: '#00a888', cwh: '#e76624', cwc: '#d28e05', mk: '#9fd8ef' };
 
 function buildPlant() {
-  const root = new T.Group(); root.name = 'Mansoura_Cooling_Plant';
+  const root = new T.Group(); root.name = 'District_Cooling_Plant';
   const assets = [], fans = {}, spinners = {}, rings = {};
   const mat = (c, m = .35, r = .45) => new T.MeshStandardMaterial({ color: c, metalness: m, roughness: r });
   const silver = mat(0xb4c4cf, .8, .3), blue = mat(0x204f76, .55, .35), dark = mat(0x172c39, .5, .55), concrete = mat(0x909a9f, .05, .88), rail = mat(0xd6e2e5, .85, .28), yellow = mat(0xe4b64c, .25, .5), panel = mat(0x7793a3, .7, .4), insul = mat(0xc9d3da, .6, .38), green = mat(0x2e6d5a, .4, .45), cw = mat(0x8a99a3, .75, .35);
@@ -258,7 +258,7 @@ function buildLayers(scene, root, assets) {
 // HTML overlay for the layer sheet: titles (left), legends (right), grid bubbles, levels, title block.
 const LAYER_DEF = [
   { n: '01', name: 'Live plant twin', sub: 'Rendered model · live status, pins & animation' },
-  { n: '02', name: 'Equipment & structure', sub: 'Solid clay massing · units change colour only on warning, fault or maintenance · BOQ Items 1–6, 11, 14' },
+  { n: '02', name: 'Equipment & structure', sub: 'Solid clay massing · units change colour only on warning, fault or maintenance' },
   { n: '03', name: 'Power & controls', sub: 'Circuit board · 6.6 kV / 0.4 kV feeders & BMS network · Items 126–160 · routes indicative' },
   { n: '04', name: 'Hydraulics', sub: 'Pipework only, glowing by circuit · primary–secondary CHW, condenser & make-up · live flow' }
 ];
@@ -270,7 +270,7 @@ function layerUI(host) {
     ${['+8.30', '+5.80', '±0.00'].map((v, j) => `<div class="ly-el" data-ly="${k}" data-j="${j}">${v}<em>${['Tower deck', 'CHW headers', 'Slab'][j]}</em></div>`).join('')}
     ${['A', 'B', 'C', 'D'].map((b, j) => `<div class="ly-bub" data-ly="${k}" data-j="${j}">${b}</div>`).join('')}
     ${[0, 1, 2].map(j => `<div class="ly-dim" data-ly="${k}" data-j="${j}">14.00</div>`).join('')}`).join('') +
-    `<div class="ly-block"><b>Mansoura cooling plant</b><span>System layers · Central cooling plant · Project A70</span><span>Sheet TW-01 · Scale NTS · Concept model – CAD unverified</span><span class="ly-live">Live data · simulated</span></div>`;
+    `<div class="ly-block"><b>District cooling plant</b><span>System layers · Central cooling plant · Project A70</span><span>Sheet TW-01 · Scale NTS · Concept model – CAD unverified</span><span class="ly-live">Live data · simulated</span></div>`;
   host.appendChild(ui); return ui;
 }
 function legendRows(k, s) {

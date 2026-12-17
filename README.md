@@ -1,4 +1,4 @@
-# Mansoura Cooling Plant – Monitoring Dashboard
+# District Cooling Plant – Monitoring Dashboard
 
 Central cooling plant dashboard (4 × 2,250 TR) built from the project BOQ and specifications, with a three.js digital twin as the overview.
 

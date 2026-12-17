@@ -4,7 +4,7 @@
 // editable engineering assumptions used only by the simulator (see ASSUMPTIONS).
 
 export const PROJECT = {
-  name: 'MANSOURA COOLING PLANT',
+  name: 'DISTRICT COOLING PLANT',
   subtitle: 'Central Cooling Plant · Project A70',
   owner: 'Ministry of Interior',
   consultant: 'El Afifi House of Expertise (بيت الخبرة – العفيفي للاستشارات الهندسية)',
@@ -12,7 +12,7 @@ export const PROJECT = {
   duration: '18 months',
   boqRev: 'REV.07 · 29-11-2026',
   sources: [
-    'BOQ – Central air-conditioning plant works, Project A70 (38 pp, scanned)',
+    'Central air-conditioning plant works specification, Project A70 (38 pp, scanned)',
     'mansoura-digital-twin.html / mansoura-plant.glb (concept 3D model)',
     'equipment-register.json',
     'dashboard-labeled-kpis.png (dashboard design reference)',
@@ -47,7 +47,7 @@ export const DESIGN = {
     desc: 'Primary chilled-water pump, vertical split case', drive: 'Constant speed (MCC-01/02)', motorKW: null },
   schwp: { qty: 4, tags: ['SCHWP-01', 'SCHWP-02', 'SCHWP-03', 'SCHWP-04'], flowGPM: 5300, headFt: 185, boq: 'Item 4',
     desc: 'Secondary chilled-water pump, vertical split case', drive: 'VFD 250 kW, IP54, BACnet (Item 146)', motorKW: 250,
-    note: 'BOQ tag text reads "SCHWP-01 to 05" but the quantity column and VFD item 146 give 4 pumps.' },
+    note: 'Tag text reads "SCHWP-01 to 05" but the quantity column and VFD item 146 give 4 pumps.' },
   cwp: { qty: 4, tags: ['CWP-01', 'CWP-02', 'CWP-03', 'CWP-04'], flowGPM: 6750, headFt: 110, boq: 'Item 5',
     desc: 'Condenser-water pump, vertical split case', drive: 'Soft starter 200 kW (Item 147)', motorKW: 200 },
   mkwp: { qty: 2, tags: ['MKWP-01', 'MKWP-02'], flowGPM: 600, headFt: 135, boq: 'Item 6',
@@ -110,7 +110,7 @@ export const ASSUMPTIONS = {
   pumpEff: { v: 0.80, unit: '', label: 'Pump hydraulic efficiency', note: 'Typical vertical split case' },
   motorEff: { v: 0.95, unit: '', label: 'Motor efficiency', note: 'IE3 class' },
   ctFanFullKW: { v: 52, unit: 'kW', label: 'Tower fan input at 100 % speed', note: '55 kW motor (Item 148) at ~94 % load' },
-  ahuTSP: { v: 3.0, unit: 'in.wg', label: 'AHU fan total static pressure', note: 'Typical; not in BOQ' },
+  ahuTSP: { v: 3.0, unit: 'in.wg', label: 'AHU fan total static pressure', note: 'Typical; not in design data' },
   coc: { v: 4.0, unit: '×', label: 'Cooling-tower cycles of concentration', note: 'Water-treatment design target' },
   dpSet: { v: 1.0, unit: 'bar', label: 'Index-circuit DP set-point', note: 'Secondary loop control' },
   tariff: { v: 2.10, unit: 'EGP/kWh', label: 'Electricity tariff (MV)', note: 'Set to the actual utility tariff' },
