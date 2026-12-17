@@ -53,7 +53,7 @@ export const chillers = {
 export const pumps = {
   html: () => `<div class="stats" data-live="stats"></div>
   <div class="grid g2">${panel('Primary vs secondary chilled-water flow – 24 h', CH('flow', 210), '', simNote)}${panel('Secondary header differential pressure – 24 h', CH('dp', 210))}</div>
-  <div class="grid g32">${panel('Pump register – live', L('table'))}${panel('Distribution & ETS', L('ets'))}</div>`,
+  <div class="grid">${panel('Pump register – live', L('table'))}</div>`,
   live(S, $) {
     const h = S.hyd;
     $('stats').innerHTML = stat('Primary flow', fmt(m3h(h.priGPM)), 'm³/h', fmt(h.priGPM) + ' GPM · constant') + stat('Secondary flow', fmt(m3h(h.secGPM)), 'm³/h', fmt(h.secGPM) + ' GPM · variable') +
@@ -62,9 +62,6 @@ export const pumps = {
     const rows = [['Primary CHW', S.chwp, DESIGN.chwp], ['Secondary CHW', S.schwp, DESIGN.schwp], ['Condenser water', S.cwp, DESIGN.cwp], ['Make-up water', S.mkwp, DESIGN.mkwp]];
     $('table').innerHTML = `<table class="tbl"><thead><tr><th>Pump</th><th>Service</th><th>Status</th><th>Role</th><th>Flow m³/h</th><th>Head bar</th><th>Speed</th><th>kW</th><th>Design</th></tr></thead><tbody>${rows.flatMap(([svc, arr, d]) => arr.map(p => `<tr data-focus="${p.id}"><td><b>${p.id}</b></td><td>${svc}</td><td>${chip(p.status)}</td><td>${p.role}</td><td>${p.run ? fmt(m3h(p.flowGPM)) : '0'}</td><td>${p.run ? fmt(p.headFt * FT_TO_BAR, 2) : '—'}</td><td>${p.run ? bar(p.speed, 1, 'acc') + ' ' + fmt(p.speed * 100) + '%' : '—'}</td><td>${fmt(p.kW, 1)}</td><td class="muted">${fmt(d.flowGPM)} GPM @ ${d.headFt} ft</td></tr>`)).join('')}</tbody></table>
       <p class="note">${DESIGN.schwp.note} Primary pump motor rating is not stated in the design data; its power is calculated from 3,800 GPM @ 90 ft at ${A('pumpEff') * 100}% pump efficiency.</p>`;
-    $('ets').innerHTML = `<div class="kvs dense">${kv('Plate heat exchangers', '18 × 800 TR (1,350 GPM) + 2 × 1,000 TR (1,700 GPM)')}${kv('Connected HEX capacity', fmt(18 * 800 + 2 * 1000) + ' TR (diversity vs 9,000 TR plant)')}${kv('HEX duty', 'Primary 40/54 °F · secondary 42/56 °F')}${kv('HEX pumps', '27 × 1,350 GPM (45 kW) + 3 × 1,700 GPM (75 kW), VFD')}${kv('ETS rooms (LCP-08)', DESIGN.etsRooms)}${kv('Expansion tanks', '2 × 3 m³ automatic · 9 × 2 m³ · 1 × 1 m³ static')}${kv('Air separators', '2 × 22" (11,000 GPM) plant · 10 × secondary')}${kv('Anti-surge bypass', 'Modulating BFV 18", 0–10 VDC')}${kv('Buried network', '10" pre-insulated, 210 m (Item 92)')}</div>
-      <div class="sub-h">Live (aggregate, simulated)</div><div class="kvs dense">${kv('HEX pumps running', S.ets.hexRun + ' of 30')}${kv('HEX pump power', fmt(S.ets.hexKW), 'kW')}${kv('Expansion system pressure', fmt(S.water.tankP, 2), 'bar')}</div>
-      <p class="note">Network topology and HEX-to-building allocation are not in the supplied files, so ETS values are shown as an aggregate only.</p>`;
   },
   charts(Hs, $) {
     lineChart($('flow'), { series: [{ name: 'Primary', color: C.s1, values: pts(Hs.day, s => m3h(s.hyd.priGPM)) }, { name: 'Secondary', color: C.s2, values: pts(Hs.day, s => m3h(s.hyd.secGPM)) }], unit: 'm³/h', digits: 0, zeroBase: true });
